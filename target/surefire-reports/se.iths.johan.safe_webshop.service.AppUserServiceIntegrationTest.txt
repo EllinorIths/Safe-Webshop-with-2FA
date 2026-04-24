@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: se.iths.johan.safe_webshop.service.AppUserServiceIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.842 s -- in se.iths.johan.safe_webshop.service.AppUserServiceIntegrationTest

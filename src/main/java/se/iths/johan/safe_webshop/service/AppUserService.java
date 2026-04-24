@@ -1,6 +1,11 @@
 package se.iths.johan.safe_webshop.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import dev.samstevens.totp.code.CodeGenerator;
+import dev.samstevens.totp.code.DefaultCodeGenerator;
+import dev.samstevens.totp.code.DefaultCodeVerifier;
+import dev.samstevens.totp.code.HashingAlgorithm;
+import dev.samstevens.totp.secret.DefaultSecretGenerator;
+import dev.samstevens.totp.time.SystemTimeProvider;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -10,7 +15,6 @@ import se.iths.johan.safe_webshop.model.AppUser;
 import se.iths.johan.safe_webshop.repository.AppUserRepository;
 import se.iths.johan.safe_webshop.validation.AppUserValidate;
 import se.iths.johan.springmessenger.model.Email;
-import se.iths.johan.springmessenger.model.Message;
 import se.iths.johan.springmessenger.service.MessageService;
 
 @Service
@@ -44,11 +48,11 @@ public class AppUserService {
         AppUser user = findByUsername(username);
 
         Email email = new Email();
-        email.setSubject("Användar information");
+        email.setSubject("Användarinformation");
         email.setRecipient(user.getUsername());
         email.setMessage("Din information" +
                 "email: " + user.getUsername() + "\n" +
-                "Rol: " + user.getRole() + "\n" +
+                "Roll: " + user.getRole() + "\n" +
                 "Consent: " + user.getConsent());
         messageService.send(email);
 
@@ -69,14 +73,48 @@ public class AppUserService {
         appUserRepository.delete(findByUsername(username));
     }
 
-    public AppUser createUser(String username, String password, boolean consent) {
+    public AppUser createUser(String username, String password, boolean consent, boolean twoFactor) {
+
         validate.validateNewUser(username, password, consent);
+
         AppUser user = new AppUser();
         user.setUsername(username);
         user.setPassword(passwordEncoder.encode(password));
         user.setRole("USER");
         user.setConsent(consent);
+        user.setTwoFactorEnabled(twoFactor);
+        System.out.println("twofactor: " + twoFactor);
+
+
+        if (twoFactor) {
+            user.setSecret(generateSecret());
+            System.out.println("secret: " + user.getSecret());
+
+        }
+
         return appUserRepository.save(user);
+    }
+
+    public String generateSecret() {
+        DefaultSecretGenerator generator = new DefaultSecretGenerator();
+        return generator.generate();
+    }
+
+    public String getQrCodeUrl(String secret, String username) {
+        return "otpauth://totp/SafeWebshop:" + username +
+                "?secret=" + secret +
+                "&issuer=SafeWebshop";
+    }
+
+    public boolean verifyCode(String secret, String code) {
+
+        CodeGenerator generator = new DefaultCodeGenerator(HashingAlgorithm.SHA1);
+        DefaultCodeVerifier verifier =
+                new DefaultCodeVerifier(generator, new SystemTimeProvider());
+
+        verifier.setAllowedTimePeriodDiscrepancy(1);
+
+        return verifier.isValidCode(secret, code);
     }
 
 

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify 2FA</title>
+</head>
+<body>
+<h2>Enter 2FA Code :</h2>
+
+<form method="post" th:action="@{/verify-2fa}">
+    <input type="text" name="code" placeholder="Enter code" required/>
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    <button type="submit">Verify</button>
+</form>
+</body>
+</html>

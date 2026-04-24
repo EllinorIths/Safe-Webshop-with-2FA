@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmation</title>
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+<main>
+
+    <h1>Order Confirmation</h1>
+
+    <p><b>User: </b> <span th:text="${order.username}"></span></p>
+
+    <p>
+        <b>Date:</b>
+        <span th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy')}"></span>
+    </p>
+
+    <p>
+        <b>Time:</b>
+        <span th:text="${#temporals.format(order.orderDate, 'HH:mm')}"></span>
+    </p>
+
+    <h3>Products</h3>
+
+    <ul>
+        <li th:each="item : ${order.items}">
+            <span th:text="${item.productName}"></span>
+            -
+            <span th:text="${item.quantity}"></span> pcs
+            -
+            <span th:text="${item.price}"></span> kr
+        </li>
+    </ul>
+
+    <h3>
+        Total:
+        <span th:text="${order.totalPrice}"></span> kr
+    </h3>
+
+</main>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

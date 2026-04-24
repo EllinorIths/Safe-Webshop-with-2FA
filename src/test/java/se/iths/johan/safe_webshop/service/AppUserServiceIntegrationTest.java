@@ -39,6 +39,7 @@ public class AppUserServiceIntegrationTest {
         appUser.setPassword("password");
         appUser.setConsent(true);
         appUser.setRole("USER");
+        appUser.setTwoFactorEnabled(false);
 
         appUserRepository.save(appUser);
 
@@ -82,7 +83,7 @@ public class AppUserServiceIntegrationTest {
 
     @Test
     public void createUserTest() {
-        AppUser user = appUserService.createUser("test", "123", true);
+        AppUser user = appUserService.createUser("test", "123", true, false);
         AppUser foundUser = appUserService.findByUsername("test");
 
         assertEquals("test", foundUser.getUsername());

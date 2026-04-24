@@ -79,6 +79,13 @@
             <label for="consent">Accept ToS</label>
         </div>
 
+        <p class="tos-title">Two-factor authentication</p>
+        <div class="checkbox-row">
+            <input th:field="*{twoFactorEnabled}" type="checkbox"/>
+            <label>Enable 2FA (Authenticator app)</label>
+        </div>
+
+
         <button class="btn-submit" type="submit">Create</button>
     </form>
 </div>

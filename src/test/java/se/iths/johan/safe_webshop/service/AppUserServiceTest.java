@@ -8,7 +8,6 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
 import org.springframework.security.crypto.password.PasswordEncoder;
 import se.iths.johan.safe_webshop.model.AppUser;
 import se.iths.johan.safe_webshop.repository.AppUserRepository;
@@ -101,7 +100,7 @@ public class AppUserServiceTest {
         when(passwordEncoder.encode("123")).thenReturn("encoded123");
         when(appUserRepository.save(any(AppUser.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        AppUser createdUser = appUserService.createUser("123", "123", true);
+        AppUser createdUser = appUserService.createUser("123", "123", true, false);
 
         assertNotNull(createdUser);
         assertEquals("123", createdUser.getUsername());

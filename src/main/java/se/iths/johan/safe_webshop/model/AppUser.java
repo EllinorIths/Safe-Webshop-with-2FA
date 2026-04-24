@@ -18,9 +18,11 @@ public class AppUser {
     private String password;
     private String role;
 
+
+    private boolean twoFactorEnabled;
+    private String secret;
+
     private Boolean consent;
-
-
 
 
 }

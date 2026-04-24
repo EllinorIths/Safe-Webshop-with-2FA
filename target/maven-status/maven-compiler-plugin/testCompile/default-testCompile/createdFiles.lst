@@ -1,0 +1,11 @@
+se\iths\johan\safe_webshop\service\AppUserServiceTest.class
+se\iths\johan\safe_webshop\service\MockOrderServiceTest.class
+se\iths\johan\safe_webshop\service\MockProductServiceTest.class
+se\iths\johan\safe_webshop\Email\EmailServiceH2Test.class
+se\iths\johan\safe_webshop\service\MockitoInventoryServiceTest.class
+se\iths\johan\safe_webshop\service\H2ProductServiceTest.class
+se\iths\johan\safe_webshop\Email\EmailServiceMockTest.class
+se\iths\johan\safe_webshop\SafeWebshopApplicationTests.class
+se\iths\johan\safe_webshop\service\H2OrderServiceTest.class
+se\iths\johan\safe_webshop\service\AppUserServiceIntegrationTest.class
+se\iths\johan\safe_webshop\service\H2InventoryServiceTest.class

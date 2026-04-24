@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: se.iths.johan.safe_webshop.service.H2ProductServiceTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.042 s -- in se.iths.johan.safe_webshop.service.H2ProductServiceTest

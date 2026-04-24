@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>2FA Setup</title>
+</head>
+<body>
+
+<h1>Two-Factor Authentication Setup</h1>
+
+<p>Scan QR code in authenticator app:</p>
+
+<img th:src="'data:image/png;base64,' + ${qrImage}" alt="QR Code"/>
+
+<p>Backup secret :</p>
+<code th:text="${secret}"></code>
+
+<a th:href="@{/verify-2fa}">Continue to verification</a>
+
+<br><br>
+<a href="/">Back to home</a>
+
+</body>
+</html>
