@@ -1,6 +1,7 @@
 package se.iths.johan.safe_webshop.config;
 
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -30,12 +31,15 @@ public class SecurityConfig {
 
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, OttSuccessHandler ottSuccessHandler, AppUserService service) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http,
+                                                   OttSuccessHandler ottSuccessHandler,
+                                                   AppUserService service,
+                                                   CustomAuthorizationManager customAuthorizationManager) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/login", "/cookies", "/privacy", "/consent", "/register", "/ott/sent", "/login/ott", "/ott/generate", "/ott/trigger", "/verify-2fa").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .anyRequest().authenticated()
+                        .anyRequest().access(customAuthorizationManager)
                 )
                 .formLogin(form -> form
                                 .loginPage("/login")
@@ -52,20 +56,17 @@ public class SecurityConfig {
                         .permitAll()
                 );
 
-        http.addFilterAfter(
-                new TwoFactorFilter(),
-                org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class
-        );
-
         return http.build();
 
     }
 
     @Bean
-    public UserDetailsService userDetailsService(AppUserRepository appUserRepository) {
+    public UserDetailsService userDetailsService(AppUserRepository appUserRepository, HttpSession httpSession) {
         return username -> {
             AppUser appUser = appUserRepository.findByUsername(username)
                     .orElseThrow(() -> new UsernameNotFoundException("Username not found"));
+            httpSession.setAttribute("2fa_enabled", appUser.isTwoFactorEnabled());
+
             return User.builder()
                     .username(appUser.getUsername())
                     .password(appUser.getPassword())
@@ -88,7 +89,7 @@ public class SecurityConfig {
             AppUser user = service.findByUsername(username);
 
             if (user.isTwoFactorEnabled()) {
-                request.getSession().setAttribute("2fa_verified", false);
+                request.getSession().setAttribute("username", username);
                 response.sendRedirect("/verify-2fa");
             } else {
                 response.sendRedirect("/");
